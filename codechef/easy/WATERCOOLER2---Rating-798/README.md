@@ -51,16 +51,14 @@ Output
 **Language:** Python  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-27T09:44:44.809Z  
+**Submitted:** 2026-11-27T09:51:23.186Z  
 
 ```py
 # cook your dish here
 for _ in range(int(input())):
-    c,b=map(int,input().split())
-    if(c>=b):
-        print(0)
-    else:
-        print(b//c)
+    x, y = map(int, input().split())
+    # Using (y - 1) // x correctly handles the strictly less condition
+    print((y - 1) // x)
 ```
 
 ---
