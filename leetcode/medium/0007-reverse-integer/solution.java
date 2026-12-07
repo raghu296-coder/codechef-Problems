@@ -1,26 +1,23 @@
 class Solution {
     public int reverse(int x) {
-        int sum=0;
-        int temp=x;
-        if(x>0){
+        int rev = 0;
 
-        
-        while(x>0){
-            int d=x%10;
-            sum=sum*10+d;
-            x=x/10;
+        while (x != 0) {
+            int d = x % 10;
+            x /= 10;
 
+           
+            if (rev > Integer.MAX_VALUE / 10 || (rev == Integer.MAX_VALUE / 10 && d > 7)) {
+                return 0;
+            }
+          
+            if (rev < Integer.MIN_VALUE / 10 || (rev == Integer.MIN_VALUE / 10 && d < -8)) {
+                return 0;
+            }
+
+            rev = rev * 10 + d;
         }
-      
-        return sum;
-        }else{
-             while(x<0){
-            int d=x%10;
-            sum=sum*10+d;
-            x=x/10;
-        }
-        int s=(sum);
-        return s;
-        }
+
+        return rev;
     }
 }
