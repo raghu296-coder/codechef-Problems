@@ -15,24 +15,21 @@ Java
  **Example 1:** 
 
 ```
-Input: x = 123
-Output: 321
+Input:int x = 123;Output: 321
 
 ```
 
  **Example 2:** 
 
 ```
-Input: x = -123
-Output: -321
+Input:int x = -123;Output: -321
 
 ```
 
  **Example 3:** 
 
 ```
-Input: x = 120
-Output: 21
+Input:int x = 120;Output: 21
 
 ```
 
@@ -45,35 +42,32 @@ Output: 21
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 41.5 MB  
-**Submitted:** 2026-12-07T10:01:33.072Z  
+**Runtime:** 2 ms (beats 52.30%)  
+**Memory:** 42.4 MB (beats 26.64%)  
+**Submitted:** 2026-12-07T10:34:17.302Z  
 
 ```java
 class Solution {
     public int reverse(int x) {
-        int sum=0;
-        int temp=x;
-        if(x>0){
+        int rev = 0;
 
-        
-        while(x>0){
-            int d=x%10;
-            sum=sum*10+d;
-            x=x/10;
+        while (x != 0) {
+            int d = x % 10;
+            x /= 10;
 
+           
+            if (rev > Integer.MAX_VALUE / 10 || (rev == Integer.MAX_VALUE / 10 && d > 7)) {
+                return 0;
+            }
+          
+            if (rev < Integer.MIN_VALUE / 10 || (rev == Integer.MIN_VALUE / 10 && d < -8)) {
+                return 0;
+            }
+
+            rev = rev * 10 + d;
         }
-      
-        return sum;
-        }else{
-             while(x<0){
-            int d=x%10;
-            sum=sum*10+d;
-            x=x/10;
-        }
-        int s=(sum);
-        return s;
-        }
+
+        return rev;
     }
 }
 ```
