@@ -54,11 +54,24 @@ Output
 **Language:** Python  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T15:51:45.967Z  
+**Submitted:** 2026-12-09T15:53:23.558Z  
 
 ```py
 # cook your dish here
+T = int(input())
 
+for _ in range(T):
+    N = int(input())
+    A = list(map(int, input().split()))
+
+    ans = 0
+    minimum = float('inf')
+
+    for price in A:
+        minimum = min(minimum, price)
+        ans += minimum
+
+    print(ans)
 ```
 
 ---
