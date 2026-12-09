@@ -64,11 +64,26 @@ So the customers leave in the order $2, 4, 1, 3$.
 **Language:** Python  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T15:53:49.932Z  
+**Submitted:** 2026-12-09T15:54:02.128Z  
 
 ```py
 # cook your dish here
+T = int(input())
 
+for _ in range(T):
+    N = int(input())
+    A = list(map(int, input().split()))
+
+    customers = []
+
+    for i in range(N):
+        customers.append((A[i], i + 1))
+
+    customers.sort()
+
+    for cakes, idx in customers:
+        print(idx, end=" ")
+    print()
 ```
 
 ---
