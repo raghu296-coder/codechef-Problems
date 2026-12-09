@@ -1,12 +1,9 @@
-T = int(input())
+g, r, t = map(int, input().split())
 
-for _ in range(T):
-    g, r, time = map(int, input().split())
+cycle = g + r
+x = t % cycle
 
-    cycle = g + r
-    x = time % cycle
-
-    if x < g:
-        print("GREEN")
-    else:
-        print("RED")
+if x < g:
+    print("GREEN")
+else:
+    print("RED")
