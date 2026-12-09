@@ -56,11 +56,23 @@ Output
 **Language:** Python  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T15:50:37.596Z  
+**Submitted:** 2026-12-09T15:51:12.473Z  
 
 ```py
 # cook your dish here
+T = int(input())
 
+for _ in range(T):
+    N = int(input())
+    A = list(map(int, input().split()))
+
+    mn = min(A)
+    ans = 0
+
+    for x in A:
+        ans += min(x, 2 * mn)
+
+    print(ans)
 ```
 
 ---
